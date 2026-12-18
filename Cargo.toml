@@ -7,7 +7,7 @@ edition = "2021"
 description = "OpenTelemetry-based metrics and logging framework for Azure Edge components."
 repository = "https://github.com/Azure/otel-lib"
 readme = "README.md"
-publish = true
+publish = ["azure_iot_operations"]
 
 
 [dependencies]
