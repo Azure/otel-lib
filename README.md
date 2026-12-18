@@ -120,6 +120,25 @@ For log instrumentation, use the standard log::crate macros.
 #### Instrument Traces
 Traces: TBD
 
+## Publishing
+
+Releases of `otel-lib` target the [azure_iot_operations Azure Artifacts feed](https://msazure.visualstudio.com/One/_artifacts/feed/azure_iot_operations).
+Publishing requires an account with the Feed Publisher (Contributor) role or higher on the feed. Sign in with the Azure CLI (`az login`), then provide a short-lived Microsoft Entra token for the `azure_iot_operations` registry. No personal access token is needed:
+
+```bash
+export CARGO_REGISTRIES_AZURE_IOT_OPERATIONS_TOKEN="Bearer $(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)"
+```
+
+The resource ID is the fixed Azure DevOps application ID. The token expires after about an hour. To use a personal access token instead, follow the [Azure Artifacts Cargo sign-in instructions](https://learn.microsoft.com/en-us/azure/devops/artifacts/cargo/project-setup-cargo?view=azure-devops). Keep credentials out of the repository.
+
+Bump the version in `Cargo.toml` first, because the feed doesn't accept a version that already exists. Then, from the repository root, verify the package before publishing:
+
+```bash
+cargo publish --registry azure_iot_operations --dry-run
+```
+
+Remove `--dry-run` to publish. This registry is only for publishing `otel-lib`; builds still fetch public dependencies from crates.io by default.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a

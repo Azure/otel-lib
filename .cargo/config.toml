@@ -1,0 +1,3 @@
+[registries.azure_iot_operations]
+index = "sparse+https://pkgs.dev.azure.com/msazure/One/_packaging/azure_iot_operations/Cargo/index/"
+credential-provider = "cargo:token"
